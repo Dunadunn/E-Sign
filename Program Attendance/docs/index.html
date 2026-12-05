@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Program Attendance</title>
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0" />
+
+    <link rel="stylesheet"
+          href="css/site.css">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Program Attendance</h1>
+
+    <input
+        type="text"
+        placeholder="Search Name"
+        id="participantSearch">
+
+    <select id="attendanceType">
+        <option value="AM_IN">AM Sign In</option>
+        <option value="AM_OUT">AM Sign Out</option>
+        <option value="PM_IN">PM Sign In</option>
+        <option value="PM_OUT">PM Sign Out</option>
+    </select>
+
+    <canvas
+        id="signaturePad"
+        width="350"
+        height="160">
+    </canvas>
+
+    <button id="submitButton">
+        Submit
+    </button>
+
+</div>
+
+<script src="js/signature.js"></script>
+<script src="js/app.js"></script>
+
+</body>
+</html>
