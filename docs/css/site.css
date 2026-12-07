@@ -1,26 +1,411 @@
-body {
-    font-family: Arial, sans-serif;
-    background: #f5f5f5;
-    margin: 0;
+/* ==========================================
+   PROGRAM ATTENDANCE
+   Mobile-First Styling - Version 1.0
+========================================== */
+
+
+/* ==========================================
+   GLOBAL STYLES
+========================================== */
+
+* {
+    box-sizing: border-box;
 }
+
+body {
+    margin: 0;
+    padding: 0;
+
+    font-family:
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        Arial,
+        sans-serif;
+
+    background: #f3f4f6;
+    color: #111827;
+}
+
+
+/* ==========================================
+   PAGE CONTAINER
+========================================== */
 
 .container {
-    max-width: 500px;
-    margin: auto;
-    padding: 20px;
+    width: 100%;
+    min-height: 100vh;
+    padding: 20px 15px;
+
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
 }
+
+
+/* ==========================================
+   MAIN CARD
+========================================== */
+
+.card {
+    width: 100%;
+    max-width: 500px;
+
+    background: #ffffff;
+
+    padding: 28px 24px;
+
+    border-radius: 14px;
+
+    box-shadow:
+        0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+
+/* ==========================================
+   HEADINGS
+========================================== */
+
+h1 {
+    text-align: center;
+
+    font-size: 26px;
+    font-weight: 700;
+
+    margin-top: 0;
+    margin-bottom: 28px;
+
+    color: #1e3a8a;
+}
+
+
+/* ==========================================
+   LABELS
+========================================== */
+
+label {
+    display: block;
+
+    margin-top: 18px;
+    margin-bottom: 8px;
+
+    font-size: 15px;
+    font-weight: 600;
+
+    color: #374151;
+}
+
+
+/* ==========================================
+   INPUTS AND SELECTS
+========================================== */
 
 input,
-select,
-button {
+select {
+    display: block;
+
     width: 100%;
-    padding: 12px;
-    margin-top: 10px;
+    min-height: 48px;
+
+    padding: 12px 14px;
+
+    font-size: 16px;
+
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+
+    background: #ffffff;
+    color: #111827;
+
+    outline: none;
+
+    transition:
+        border-color 0.2s,
+        box-shadow 0.2s;
 }
 
-canvas {
+input:focus,
+select:focus {
+    border-color: #2563eb;
+
+    box-shadow:
+        0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+
+/* ==========================================
+   PARTICIPANT SEARCH RESULTS
+========================================== */
+
+#results {
     width: 100%;
-    border: 1px solid #ccc;
+
+    margin-top: 4px;
+
+    border-radius: 8px;
+
+    overflow: hidden;
+}
+
+.result-item {
+    display: block;
+
+    width: 100%;
+
+    padding: 13px 14px;
+
+    font-size: 15px;
+    text-align: left;
+
+    background: #ffffff;
+
+    border: 1px solid #e5e7eb;
+    border-top: none;
+
+    cursor: pointer;
+
+    transition: background 0.2s;
+}
+
+.result-item:first-child {
+    border-top: 1px solid #e5e7eb;
+}
+
+.result-item:hover,
+.result-item:focus {
+    background: #eff6ff;
+}
+
+
+/* ==========================================
+   SIGNATURE SECTION
+========================================== */
+
+#signatureSection {
+    margin-top: 20px;
+}
+
+#signaturePad {
+    display: block;
+
+    width: 100%;
+    height: auto;
+
+    margin-top: 10px;
+
+    background: #ffffff;
+
+    border: 2px solid #d1d5db;
+    border-radius: 8px;
+
+    cursor: crosshair;
+
+    /* Prevent mobile scrolling while signing */
+    touch-action: none;
+}
+
+
+/* ==========================================
+   BUTTONS
+========================================== */
+
+button {
+    font-family: inherit;
+}
+
+#clearSignature {
+    display: block;
+
+    width: 100%;
+    min-height: 44px;
+
+    margin-top: 10px;
+    padding: 12px;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    color: #374151;
+    background: #e5e7eb;
+
+    border: none;
+    border-radius: 8px;
+
+    cursor: pointer;
+
+    transition: background 0.2s;
+}
+
+#clearSignature:hover {
+    background: #d1d5db;
+}
+
+
+/* ==========================================
+   SUBMIT BUTTON
+========================================== */
+
+#submitButton {
+    display: block;
+
+    width: 100%;
+    min-height: 52px;
+
+    margin-top: 24px;
+    padding: 14px;
+
+    font-size: 17px;
+    font-weight: 700;
+
+    color: #ffffff;
+    background: #2563eb;
+
+    border: none;
+    border-radius: 8px;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s,
+        transform 0.1s;
+}
+
+#submitButton:hover {
+    background: #1d4ed8;
+}
+
+#submitButton:active {
+    transform: scale(0.98);
+}
+
+
+/* ==========================================
+   CONFIRMATION MESSAGE
+========================================== */
+
+#message {
     margin-top: 15px;
-    background: white;
+}
+
+
+/* ==========================================
+   SUCCESS CARD
+========================================== */
+
+.success-card {
+    margin-top: 20px;
+
+    padding: 20px;
+
+    background: #dcfce7;
+
+    border: 1px solid #86efac;
+    border-radius: 10px;
+
+    color: #166534;
+
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+.success-card h3 {
+    margin-top: 0;
+    margin-bottom: 16px;
+
+    font-size: 20px;
+    font-weight: 700;
+
+    color: #166534;
+}
+
+.success-card p {
+    margin: 10px 0;
+
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+.success-card small {
+    display: block;
+
+    margin-top: 16px;
+
+    font-size: 12px;
+    line-height: 1.5;
+
+    color: #166534;
+}
+
+
+/* ==========================================
+   ANIMATIONS
+========================================== */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* ==========================================
+   MOBILE RESPONSIVENESS
+========================================== */
+
+@media (max-width: 600px) {
+
+    .container {
+        padding: 12px;
+    }
+
+    .card {
+        padding: 22px 18px;
+
+        border-radius: 12px;
+    }
+
+    h1 {
+        font-size: 23px;
+        margin-bottom: 22px;
+    }
+
+    input,
+    select {
+        font-size: 16px;
+    }
+
+    .success-card {
+        padding: 16px;
+    }
+
+    .success-card h3 {
+        font-size: 18px;
+    }
+
+}
+
+
+/* ==========================================
+   ACCESSIBILITY
+========================================== */
+
+button:focus-visible {
+    outline: 3px solid #93c5fd;
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+
 }

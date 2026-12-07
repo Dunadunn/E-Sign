@@ -1,95 +1,145 @@
-const canvas =
-    document.getElementById("signaturePad");
+const canvas = document.getElementById("signaturePad");
+const ctx = canvas.getContext("2d");
 
-const ctx =
-    canvas.getContext("2d");
+const clearButton =
+    document.getElementById("clearSignature");
 
 let drawing = false;
 
+// Tracks whether a signature has been drawn.
+// app.js uses this for validation.
+window.signatureHasDrawing = false;
+
+
+// ==========================================
+// CANVAS SETTINGS
+// ==========================================
+
+ctx.strokeStyle = "#111827";
+ctx.lineWidth = 2.5;
+ctx.lineCap = "round";
+ctx.lineJoin = "round";
+
+
+// ==========================================
+// GET POINTER POSITION
+// ==========================================
+
 function getPosition(event) {
 
-    const rect =
-        canvas.getBoundingClientRect();
+    const rect = canvas.getBoundingClientRect();
 
-    const point =
-        event.touches
-            ? event.touches[0]
-            : event;
+    // Convert displayed canvas coordinates
+    // into actual canvas coordinates.
+    const scaleX = canvas.width / rect.width;
+    const scaleY = canvas.height / rect.height;
 
     return {
-        x: point.clientX - rect.left,
-        y: point.clientY - rect.top
+
+        x: (event.clientX - rect.left) * scaleX,
+
+        y: (event.clientY - rect.top) * scaleY
+
     };
+
 }
+
+
+// ==========================================
+// START DRAWING
+// ==========================================
 
 function startDrawing(event) {
 
+    event.preventDefault();
+
     drawing = true;
 
-    const pos =
-        getPosition(event);
+    canvas.setPointerCapture(event.pointerId);
+
+    const position = getPosition(event);
 
     ctx.beginPath();
-    ctx.moveTo(pos.x, pos.y);
+
+    ctx.moveTo(position.x, position.y);
 
 }
+
+
+// ==========================================
+// DRAW SIGNATURE
+// ==========================================
 
 function draw(event) {
 
     if (!drawing) return;
 
-    const pos =
-        getPosition(event);
+    event.preventDefault();
 
-    ctx.lineTo(pos.x, pos.y);
+    const position = getPosition(event);
+
+    ctx.lineTo(position.x, position.y);
+
     ctx.stroke();
+
+    // Mark signature as completed.
+    window.signatureHasDrawing = true;
 
 }
 
-function stopDrawing() {
+
+// ==========================================
+// STOP DRAWING
+// ==========================================
+
+function stopDrawing(event) {
+
+    if (!drawing) return;
 
     drawing = false;
 
+    ctx.closePath();
+
+    if (canvas.hasPointerCapture(event.pointerId)) {
+
+        canvas.releasePointerCapture(event.pointerId);
+
+    }
+
 }
 
+
+// ==========================================
+// POINTER EVENTS
+// Works with mouse, touch, and stylus.
+// ==========================================
+
 canvas.addEventListener(
-    "mousedown",
+    "pointerdown",
     startDrawing
 );
 
 canvas.addEventListener(
-    "mousemove",
+    "pointermove",
     draw
 );
 
 canvas.addEventListener(
-    "mouseup",
+    "pointerup",
     stopDrawing
 );
 
 canvas.addEventListener(
-    "mouseleave",
+    "pointercancel",
     stopDrawing
 );
 
-canvas.addEventListener(
-    "touchstart",
-    startDrawing
-);
 
-canvas.addEventListener(
-    "touchmove",
-    draw
-);
+// ==========================================
+// CLEAR SIGNATURE
+// ==========================================
 
-canvas.addEventListener(
-    "touchend",
-    stopDrawing
-);
-
-document
-.getElementById("clearSignature")
-.addEventListener("click", () => {
+clearButton.addEventListener("click", () => {
 
     ctx.clearRect(
         0,
@@ -98,4 +148,24 @@ document
         canvas.height
     );
 
+    window.signatureHasDrawing = false;
+
 });
+
+
+// ==========================================
+// SIGNATURE EXPORT
+// For future SQLite integration.
+// ==========================================
+
+window.getSignatureImage = function () {
+
+    if (!window.signatureHasDrawing) {
+
+        return null;
+
+    }
+
+    return canvas.toDataURL("image/png");
+
+};
