@@ -42,7 +42,6 @@ let selectedParticipant = null;
 
 // search bar
 
-
 searchInput.addEventListener("input", () => {
 
     const searchValue =
@@ -50,26 +49,23 @@ searchInput.addEventListener("input", () => {
 
     selectedParticipant = null;
 
-    results.innerHTML = "";
+    results.replaceChildren();
 
     if (searchValue.length === 0) {
         return;
     }
 
-    const matchingParticipants =
-        participants.filter(name =>
-            name.toLowerCase().includes(searchValue)
-        );
+    const matchingParticipants = participants.filter(name =>
+        name.toLowerCase().includes(searchValue)
+    );
 
     if (matchingParticipants.length === 0) {
 
-        const noResults =
-            document.createElement("div");
+        const noResults = document.createElement("div");
 
-        noResults.className = "result-item";
+        noResults.className = "no-results";
 
-        noResults.textContent =
-            "No matching participants found.";
+        noResults.textContent = "No matching names found";
 
         results.appendChild(noResults);
 
@@ -78,8 +74,7 @@ searchInput.addEventListener("input", () => {
 
     matchingParticipants.forEach(name => {
 
-        const resultItem =
-            document.createElement("button");
+        const resultItem = document.createElement("button");
 
         resultItem.type = "button";
 
@@ -93,9 +88,9 @@ searchInput.addEventListener("input", () => {
 
             searchInput.value = name;
 
-            results.innerHTML = "";
+            results.replaceChildren();
 
-            message.innerHTML = "";
+            message.replaceChildren();
 
         });
 
@@ -104,7 +99,6 @@ searchInput.addEventListener("input", () => {
     });
 
 });
-
 
 // Am Pm Stuff
 
