@@ -453,3 +453,54 @@ button:focus-visible {
     color: #6b7280;
     font-size: 14px;
 }
+
+/* Participant Search Dropdown */
+
+.search-results {
+    width: 100%;
+    margin-top: 5px;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.search-results:not(:empty) {
+    border: 1px solid #d1d5db;
+    background: white;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.result-item {
+    display: block;
+    width: 100%;
+    padding: 15px;
+    text-align: left;
+    font-size: 16px;
+    color: #111827;
+    background: white;
+    border: none;
+    border-bottom: 1px solid #e5e7eb;
+    cursor: pointer;
+}
+
+.result-item:hover,
+.result-item:focus {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+.no-results {
+    padding: 15px;
+    color: #6b7280;
+}
+
+#rosterStatus {
+    font-size: 12px;
+    color: #6b7280;
+    margin-top: 6px;
+}
+
+.demo-notice {
+    text-align: center;
+    font-size: 13px;
+    color: #6b7280;
+}
