@@ -12,7 +12,9 @@ const participants = [
     "David Lee"
 ];
 
+
 // HTML Bits
+
 
 const searchInput =
     document.getElementById("participantSearch");
@@ -39,6 +41,7 @@ let selectedParticipant = null;
 
 
 // search bar
+
 
 searchInput.addEventListener("input", () => {
 
@@ -105,6 +108,7 @@ searchInput.addEventListener("input", () => {
 
 // Am Pm Stuff
 
+
 const attendanceLabels = {
 
     AM_IN: "AM Sign In",
@@ -120,6 +124,7 @@ const attendanceLabels = {
 
 // Signature Stuff
 
+
 function signatureRequired() {
 
     const action = attendanceType.value;
@@ -129,7 +134,9 @@ function signatureRequired() {
 
 }
 
+
 // Show signature section only when required.
+
 
 function updateSignatureVisibility() {
 
@@ -148,18 +155,33 @@ function updateSignatureVisibility() {
 
 // Update whenever action changes.
 
-attendanceType.addEventListener(
-    "change",
-    updateSignatureVisibility
-);
+
+attendanceType.addEventListener("change", () => {
+
+    const ctx = signatureCanvas.getContext("2d");
+
+    ctx.clearRect(
+        0,
+        0,
+        signatureCanvas.width,
+        signatureCanvas.height
+    );
+
+    window.signatureHasDrawing = false;
+
+    updateSignatureVisibility();
+
+});
 
 
 // Initialize visibility.
+
 
 updateSignatureVisibility();
 
 
 //
+
 
 function hasSignature() {
 
@@ -178,6 +200,7 @@ function hasSignature() {
 // DISPLAY MESSAGES
 // ==========================================
 
+
 function showError(text) {
 
     message.innerHTML = "";
@@ -195,11 +218,13 @@ function showError(text) {
 // ATTENDANCE SUBMISSION
 // ==========================================
 
+
 submitButton.addEventListener("click", () => {
 
     // Get selected action.
 
     const action = attendanceType.value;
+
 
     // Validate participant.
 
@@ -213,6 +238,7 @@ submitButton.addEventListener("click", () => {
 
     }
 
+
     // Validate attendance action.
 
     if (!action || !attendanceLabels[action]) {
@@ -225,6 +251,7 @@ submitButton.addEventListener("click", () => {
 
     }
 
+
     // Validate signature when required.
 
     if (signatureRequired() && !hasSignature()) {
@@ -236,6 +263,7 @@ submitButton.addEventListener("click", () => {
         return;
 
     }
+
 
     // --------------------------------------
     // AUTOMATIC DATE AND TIME
@@ -265,6 +293,7 @@ submitButton.addEventListener("click", () => {
 
         });
 
+
     // --------------------------------------
     // DEMONSTRATION RECORD
     // --------------------------------------
@@ -285,6 +314,7 @@ submitButton.addEventListener("click", () => {
 
     };
 
+
     // Log demo record to browser console.
     // No database or cloud storage yet.
 
@@ -293,50 +323,81 @@ submitButton.addEventListener("click", () => {
         attendanceRecord
     );
 
+
     // --------------------------------------
     // SUCCESS CONFIRMATION
     // --------------------------------------
 
     message.style.color = "#166534";
 
-    message.innerHTML = `
-        <div class="success-card">
+    const successCard =
+        document.createElement("div");
 
-            <h3>✓ Attendance Recorded</h3>
+    successCard.className = "success-card";
 
-            <p>
-                <strong>Participant:</strong>
-                ${selectedParticipant}
-            </p>
+    const successHeading =
+        document.createElement("h3");
 
-            <p>
-                <strong>Action:</strong>
-                ${attendanceLabels[action]}
-            </p>
+    successHeading.textContent =
+        "✓ Attendance Recorded";
 
-            <p>
-                <strong>Date:</strong>
-                ${formattedDate}
-            </p>
+    successCard.appendChild(successHeading);
 
-            <p>
-                <strong>Time:</strong>
-                ${formattedTime}
-            </p>
+    function addConfirmationField(label, value) {
 
-            <p>
-                <strong>Status:</strong>
-                Demo submission successful
-            </p>
+        const paragraph =
+            document.createElement("p");
 
-            <small>
-                Demonstration only.
-                No information has been saved
-                to the database.
-            </small>
+        const strong =
+            document.createElement("strong");
 
-        </div>
-    `;
+        strong.textContent = `${label}: `;
+
+        paragraph.appendChild(strong);
+
+        paragraph.appendChild(
+            document.createTextNode(value)
+        );
+
+        successCard.appendChild(paragraph);
+
+    }
+
+    addConfirmationField(
+        "Participant",
+        selectedParticipant
+    );
+
+    addConfirmationField(
+        "Action",
+        attendanceLabels[action]
+    );
+
+    addConfirmationField(
+        "Date",
+        formattedDate
+    );
+
+    addConfirmationField(
+        "Time",
+        formattedTime
+    );
+
+    addConfirmationField(
+        "Status",
+        "Demo submission successful"
+    );
+
+    const demoNotice =
+        document.createElement("small");
+
+    demoNotice.textContent =
+        "Demonstration only. No information has been saved to the database.";
+
+    successCard.appendChild(demoNotice);
+
+    message.replaceChildren(successCard);
+
 
     // --------------------------------------
     // RESET FORM
@@ -349,6 +410,7 @@ submitButton.addEventListener("click", () => {
     attendanceType.value = "";
 
     results.innerHTML = "";
+
 
     // Clear signature canvas.
 
