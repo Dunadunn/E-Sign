@@ -1,45 +1,126 @@
 <!DOCTYPE html>
-<html>
-<head>
-    <title>Program Attendance</title>
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0" />
+<html lang="en">
 
-    <link rel="stylesheet"
-          href="css/site.css">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Program Attendance</title>
+
+    <link rel="stylesheet" href="css/site.css">
 </head>
+
 <body>
 
-<div class="container">
+    <div class="container">
 
-    <h1>Program Attendance</h1>
+        <div class="card">
 
-    <input
-        type="text"
-        placeholder="Search Name"
-        id="participantSearch">
+            <h1>Program Attendance</h1>
 
-    <select id="attendanceType">
-        <option value="AM_IN">AM Sign In</option>
-        <option value="AM_OUT">AM Sign Out</option>
-        <option value="PM_IN">PM Sign In</option>
-        <option value="PM_OUT">PM Sign Out</option>
-    </select>
+            <!-- Participant Search -->
 
-    <canvas
-        id="signaturePad"
-        width="350"
-        height="160">
-    </canvas>
+            <label for="participantSearch">
+                Select Your Name
+            </label>
 
-    <button id="submitButton">
-        Submit
-    </button>
+            <input
+                type="text"
+                id="participantSearch"
+                placeholder="Start typing your name..."
+                autocomplete="off"
+            >
 
-</div>
+            <!-- Autocomplete Results -->
 
-<script src="js/signature.js"></script>
-<script src="js/app.js"></script>
+            <div
+                id="results"
+                class="search-results">
+            </div>
+
+
+            <!-- Attendance Action -->
+
+            <label for="attendanceType">
+                Attendance Action
+            </label>
+
+            <select id="attendanceType">
+
+                <option value="">
+                    Select Attendance Action
+                </option>
+
+                <option value="AM_IN">
+                    AM Sign In
+                </option>
+
+                <option value="AM_OUT">
+                    AM Sign Out
+                </option>
+
+                <option value="PM_IN">
+                    PM Sign In
+                </option>
+
+                <option value="PM_OUT">
+                    PM Sign Out
+                </option>
+
+            </select>
+
+
+            <!-- Signature Section -->
+
+            <div id="signatureSection">
+
+                <label for="signaturePad">
+                    Signature
+                </label>
+
+                <canvas
+                    id="signaturePad"
+                    width="350"
+                    height="160">
+                </canvas>
+
+                <button
+                    type="button"
+                    id="clearSignature">
+                    Clear Signature
+                </button>
+
+            </div>
+
+
+            <!-- Submit Button -->
+
+            <button
+                type="button"
+                id="submitButton">
+                Submit Attendance
+            </button>
+
+
+            <!-- Confirmation Message -->
+
+            <div
+                id="message"
+                role="status"
+                aria-live="polite">
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- JavaScript Files -->
+
+    <script src="js/signature.js"></script>
+    <script src="js/app.js"></script>
 
 </body>
 </html>
